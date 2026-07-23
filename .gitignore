@@ -11,3 +11,6 @@ __pycache__/
 # Logs et temporaires
 *.log*:Zone.Identifier
 .claude/
+
+*:Zone.Identifier
+.claude/
