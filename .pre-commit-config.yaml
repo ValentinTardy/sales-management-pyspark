@@ -1,0 +1,7 @@
+# .pre-commit-config.yaml
+repos:
+- repo: https://github.com/psf/black
+  rev: 24.4.2 # Utilisez une version stable
+  hooks:
+  - id: black
+    # Exécuter black sur tous les fichiers Python

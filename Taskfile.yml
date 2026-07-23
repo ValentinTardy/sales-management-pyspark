@@ -1,0 +1,28 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: Installe l'environnement (dépendances + hooks)
+    cmds:
+      - pip install -r requirements.txt
+      - pre-commit install
+
+  format:
+    desc: Formate tout le code avec Black
+    cmds:
+      - black .
+
+  lint:
+    desc: Vérifie le style du code avec Flake8
+    cmds:
+      - flake8 src tests --ignore=E501
+
+  test:
+    desc: Lance les tests unitaires et d'architecture
+    cmds:
+      - pytest tests/unit tests/architecture
+
+  run-api:
+    desc: Lance l'API en local
+    cmds:
+      - uvicorn src.api.app:app --reload

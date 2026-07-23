@@ -1,0 +1,40 @@
+image: python:3.11-slim
+
+stages:
+  - quality
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYSPARK_PYTHON: python3
+  PYSPARK_DRIVER_PYTHON: python3
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - mkdir -p /usr/share/man/man1
+  - apt-get update && apt-get install -y default-jre
+  - python -m venv venv
+  - source venv/bin/activate
+  - pip install -r requirements.txt
+  - pip install black flake8 pytest pytest-archon
+
+
+check_quality:
+  stage: quality
+  script:
+    - echo "🔍 Vérification du formatage..."
+    - black --check .
+    - echo " Vérification du style (Linting)..."
+    # E501 = On ignore les lignes trop longues (>79 chars)
+    - flake8 src tests --ignore=E501
+
+
+run_tests:
+  stage: test
+  script:
+    - echo " Lancement des tests unitaires et d'architecture..."
+    - pytest tests/unit tests/architecture

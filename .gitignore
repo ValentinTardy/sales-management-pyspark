@@ -1,0 +1,13 @@
+# Environnement Python
+venv/
+/.venv/
+__pycache__/
+*.pyc
+
+# Outils de tests
+.pytest_cache/
+.mypy_cache/
+
+# Logs et temporaires
+*.log*:Zone.Identifier
+.claude/
