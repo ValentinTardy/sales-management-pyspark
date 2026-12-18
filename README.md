@@ -1,7 +1,8 @@
 # Système de Gestion des Ventes (Python/PySpark)
 
 **Matière :** Architecture Logicielle et Qualité - ISIMA 2ème année (Filière 3)  
-**Auteur :** Romain Rochegude  
+**Auteurs :** Valentin Tardy & Alexandre Bannwarth (projet en binôme)  
+**Encadrant :** Romain Rochegude (enseignant, sujet fourni)  
 **Objectif :** Pipeline de traitement de données (`Nettoyage`, `Enrichissement`, `Agrégation`) utilisant **PySpark**, exposé via une API REST **FastAPI** selon les principes de la Clean Architecture.
 
 ## Roadmap 

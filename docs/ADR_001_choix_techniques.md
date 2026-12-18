@@ -2,7 +2,7 @@
 
 **Date :** 09 Janvier 2026  
 **Statut :** Accepté  
-**Auteurs :** [Ton Nom] & [Nom du Collègue]
+**Auteurs :** Valentin Tardy & Alexandre Bannwarth
 
 ## 1. Contexte
 Le projet consiste à développer une application de traitement de données de ventes. Les besoins incluent le nettoyage, l'enrichissement (calcul TVA), le filtrage et l'agrégation des ventes. Le système doit être robuste, testable, documenté et exposé via une API REST.
